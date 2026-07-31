@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abarrotes La Esquina — Col. Progreso, Monterrey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --green:#2B4A2F; --green-deep:#1B2E1E; --green-mid:#3C6142;
+  --mustard:#E3A73B; --mustard-deep:#B9822A;
+  --red:#B23A2E;
+  --paper:#F3EEDE; --paper-2:#EAE2C9;
+  --ink:#211B10; --muted:#5c5644;
+  --font-display:'Anton',sans-serif;
+  --font-body:'Mulish',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);overflow-x:hidden;font-size:16px;line-height:1.6;}
+img{display:block;max-width:100%;}
+a{color:inherit;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}}
+
+/* signature: hand price tag */
+.price-tag{background:var(--paper);color:var(--ink);font-family:var(--font-display);font-size:.85rem;letter-spacing:.02em;padding:.32rem .7rem .32rem 1.15rem;position:relative;display:inline-flex;align-items:center;transform:rotate(-2.5deg);box-shadow:1px 3px 5px rgba(0,0,0,.18);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);white-space:nowrap;}
+.price-tag::before{content:'';position:absolute;left:6px;top:50%;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:var(--ink);}
+.price-tag.dark{background:var(--mustard);}
+
+/* awning stripe divider */
+.awning{height:24px;background-image:repeating-linear-gradient(115deg,var(--green) 0 26px, var(--mustard) 26px 52px);}
+.awning.small{height:14px;}
+
+/* NAV */
+nav{background:var(--green-deep);padding:0 4rem;display:flex;align-items:center;justify-content:space-between;height:74px;position:sticky;top:0;z-index:200;border-bottom:3px solid var(--mustard);}
+.nav-logo{font-family:var(--font-display);color:#fff;font-size:1.15rem;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px;}
+.nav-logo .tag{background:var(--mustard);color:var(--green-deep);font-family:var(--font-body);font-weight:800;font-size:.58rem;padding:3px 8px;letter-spacing:.06em;transform:rotate(-3deg);}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{color:#cfe0cf;font-size:.82rem;text-decoration:none;font-weight:700;letter-spacing:.02em;transition:color .2s;}
+.nav-links a:hover{color:var(--mustard);}
+.nav-cta{background:var(--mustard);color:var(--green-deep);padding:.6rem 1.4rem;font-size:.8rem;font-weight:800;border:none;cursor:pointer;transition:background .2s, transform .2s;text-decoration:none;display:inline-block;}
+.nav-cta:hover{background:#f0ba5c;transform:translateY(-1px);}
+@media(max-width:900px){ .nav-links{display:none;} nav{padding:0 1.3rem;} }
+
+/* HERO */
+.hero{background:var(--green-deep);min-height:88vh;display:flex;align-items:center;padding:4.5rem 4rem;position:relative;overflow:hidden;}
+.hero-photo{position:absolute;inset:0;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;opacity:.4;}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg, var(--green-deep) 32%, rgba(27,46,30,.55) 68%, rgba(27,46,30,.2) 100%);}
+.hero-content{position:relative;z-index:1;max-width:600px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(227,167,59,.15);border:1px solid var(--mustard);color:var(--mustard);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.45rem 1.1rem;margin-bottom:1.8rem;}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.6rem,5.4vw,4.2rem);color:#fff;line-height:1.02;margin-bottom:1.4rem;text-transform:uppercase;}
+.hero-title .hl{color:var(--mustard);}
+.hero-sub{color:#c9d6c9;font-size:1.02rem;line-height:1.75;max-width:440px;margin-bottom:2.2rem;font-weight:500;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:var(--mustard);color:var(--green-deep);padding:.9rem 1.9rem;font-size:.85rem;font-weight:800;border:none;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn-primary:hover{background:#f0ba5c;transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:#e5ece5;padding:.9rem 1.9rem;font-size:.85rem;font-weight:800;border:2px solid #4a6a4e;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn-ghost:hover{border-color:var(--mustard);color:var(--mustard);}
+.hero-stats{position:absolute;right:4rem;bottom:3rem;display:flex;gap:2.2rem;z-index:1;}
+.hero-stat{text-align:left;}
+.hero-stat b{font-family:var(--font-display);font-size:2rem;color:var(--mustard);line-height:1;display:block;}
+.hero-stat span{font-size:.62rem;color:#a8bda8;letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:.25rem;}
+@media(max-width:1150px){.hero-stats{display:none;}}
+@media(max-width:900px){.hero{padding:3.5rem 1.3rem;min-height:auto;}}
+
+/* MARQUEE */
+.marquee-bar{background:var(--mustard);padding:.65rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-flex;animation:mq 24s linear infinite;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-item{font-family:var(--font-display);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green-deep);padding:0 1.6rem;}
+
+/* SECTIONS */
+.section{padding:5.5rem 4rem;}
+.section-label{font-family:var(--font-display);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:.7rem;display:block;}
+.section-title{font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--ink);line-height:1.1;margin-bottom:.9rem;text-transform:uppercase;}
+.section-sub{color:var(--muted);font-size:.92rem;line-height:1.7;font-weight:500;max-width:520px;}
+@media(max-width:900px){.section{padding:3.5rem 1.3rem;}}
+
+/* PRODUCTS GRID */
+.prod-header{text-align:center;margin-bottom:2.6rem;}
+.prod-header .section-sub{margin:0 auto;}
+.cat-tabs{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2.6rem;}
+.cat-tab{font-family:var(--font-display);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;background:var(--paper-2);color:var(--green-deep);border:2px solid var(--green);padding:.5rem 1.1rem;cursor:pointer;transition:all .2s;}
+.cat-tab.active,.cat-tab:hover{background:var(--green);color:#fff;}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+.prod-card{background:#fff;border:2px solid var(--ink);padding:1.3rem 1.1rem 1.1rem;position:relative;display:flex;flex-direction:column;gap:.6rem;}
+.prod-card .thumb{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--paper-2);margin-bottom:.2rem;}
+.prod-card .thumb img{width:100%;height:100%;object-fit:cover;}
+.prod-card h3{font-family:var(--font-display);font-size:.92rem;text-transform:uppercase;color:var(--ink);letter-spacing:.01em;}
+.prod-card .unit{font-size:.72rem;color:var(--muted);font-weight:600;}
+.prod-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.4rem;}
+.add-btn{width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;border:none;font-size:1.1rem;font-weight:800;cursor:pointer;transition:background .2s, transform .2s;flex-shrink:0;}
+.add-btn:hover{background:var(--green-mid);transform:scale(1.08);}
+.add-btn.added{background:var(--red);}
+@media(max-width:980px){.prod-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ORDER BUILDER (interactive centerpiece) */
+#pedido{background:var(--green-deep);position:relative;overflow:hidden;}
+#pedido .pedido-bg{position:absolute;inset:0;}
+#pedido .pedido-bg img{width:100%;height:100%;object-fit:cover;opacity:.14;}
+#pedido .pedido-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, var(--green-deep) 0%, rgba(27,46,30,.7) 40%, var(--green-deep) 100%);}
+#pedido > *{position:relative;z-index:1;}
+.pedido-header{text-align:center;margin-bottom:2.6rem;}
+.pedido-header .section-label{color:var(--mustard);}
+.pedido-header .section-title{color:#fff;}
+.pedido-header .section-sub{color:#b9cbb9;margin:0 auto;}
+.order-ui{background:var(--green);border:2px solid var(--green-mid);max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;}
+.order-catalog{padding:1.8rem;border-right:2px solid var(--green-mid);max-height:520px;overflow-y:auto;}
+.order-cat-label{font-family:var(--font-display);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mustard);margin:1rem 0 .6rem;}
+.order-cat-label:first-child{margin-top:0;}
+.order-item{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px dashed rgba(255,255,255,.15);}
+.order-item-name{font-size:.85rem;color:#e5ece5;font-weight:600;}
+.order-item-price{font-size:.78rem;color:var(--mustard);font-weight:800;margin-left:.6rem;}
+.order-item-add{background:none;border:1px solid var(--mustard);color:var(--mustard);width:26px;height:26px;border-radius:50%;font-size:.95rem;font-weight:800;cursor:pointer;transition:all .2s;flex-shrink:0;}
+.order-item-add:hover{background:var(--mustard);color:var(--green-deep);}
+.order-summary{padding:1.8rem;display:flex;flex-direction:column;}
+.order-summary h3{font-family:var(--font-display);color:#fff;font-size:1rem;text-transform:uppercase;margin-bottom:1rem;letter-spacing:.03em;}
+.order-list{flex:1;min-height:120px;margin-bottom:1rem;}
+.order-list-empty{font-size:.8rem;color:#a8bda8;font-style:italic;}
+.order-list-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.82rem;color:#e5ece5;}
+.order-list-row .qty{color:var(--mustard);font-weight:800;margin-right:.4rem;}
+.order-list-row .rm{background:none;border:none;color:#a8bda8;font-size:.9rem;cursor:pointer;margin-left:.5rem;}
+.order-total-row{display:flex;justify-content:space-between;align-items:center;padding-top:.8rem;border-top:2px solid var(--mustard);margin-bottom:1.2rem;}
+.order-total-row span{font-family:var(--font-display);color:#fff;font-size:.85rem;text-transform:uppercase;}
+.order-total-row b{font-family:var(--font-display);color:var(--mustard);font-size:1.3rem;}
+.order-field{width:100%;background:var(--green-deep);border:1px solid var(--green-mid);color:#e5ece5;padding:.6rem .75rem;font-family:var(--font-body);font-size:.85rem;margin-bottom:.7rem;}
+.order-field::placeholder{color:#7d967f;}
+.btn-send{background:var(--mustard);color:var(--green-deep);padding:.85rem;font-family:var(--font-display);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s;text-align:center;text-decoration:none;display:block;}
+.btn-send:hover{background:#f0ba5c;}
+.btn-send:disabled{opacity:.4;cursor:not-allowed;}
+@media(max-width:900px){.order-ui{grid-template-columns:1fr;} .order-catalog{border-right:none;border-bottom:2px solid var(--green-mid);max-height:340px;}}
+
+/* CHALKBOARD OFFERS */
+#ofertas{background:var(--green-deep);padding:4.5rem 4rem;}
+.chalk-frame{max-width:900px;margin:0 auto;border:6px solid #5a4632;background:#24382a;padding:2.6rem;position:relative;}
+.chalk-frame::before{content:'';position:absolute;inset:8px;border:1px dashed rgba(227,167,59,.3);pointer-events:none;}
+.chalk-title{font-family:var(--font-display);color:var(--mustard);font-size:1.5rem;text-align:center;text-transform:uppercase;letter-spacing:.04em;margin-bottom:1.8rem;}
+.chalk-title span{font-size:.9rem;}
+.chalk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.chalk-item{text-align:center;}
+.chalk-item .name{font-family:var(--font-display);color:#f0e9d2;font-size:.95rem;text-transform:uppercase;margin-bottom:.3rem;}
+.chalk-item .price{font-family:var(--font-display);color:var(--mustard);font-size:1.6rem;}
+.chalk-item .was{font-size:.72rem;color:#8fa88f;text-decoration:line-through;}
+@media(max-width:900px){#ofertas{padding:3.5rem 1.3rem;} .chalk-grid{grid-template-columns:1fr;gap:1.6rem;} .chalk-frame{padding:1.8rem;}}
+
+/* ABOUT SPLIT */
+.about-split{display:grid;grid-template-columns:1fr 1fr;}
+.about-visual{position:relative;min-height:440px;overflow:hidden;}
+.about-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.about-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg, rgba(27,46,30,.85), transparent 55%);}
+.about-visual-footer{position:absolute;bottom:0;left:0;right:0;padding:2rem 2.2rem;}
+.about-visual-quote{font-family:var(--font-display);font-size:1.3rem;color:#fff;line-height:1.3;text-transform:uppercase;}
+.about-content{background:var(--paper);padding:4.5rem 3.5rem;display:flex;flex-direction:column;justify-content:center;}
+.about-body{color:var(--muted);font-size:.92rem;line-height:1.85;font-weight:500;margin:1.1rem 0 2.2rem;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;padding-top:1.3rem;border-top:2px solid var(--ink);}
+.about-stat-num{font-family:var(--font-display);color:var(--green);font-size:1.6rem;}
+.about-stat-label{font-size:.66rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:.2rem;font-weight:700;}
+@media(max-width:900px){.about-split{grid-template-columns:1fr;} .about-visual{min-height:280px;} .about-content{padding:3rem 1.3rem;}}
+
+/* TESTIMONIALS */
+#opiniones{background:var(--paper);}
+.testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.testi-card{background:#fff;border:2px solid var(--ink);padding:1.8rem 1.6rem;position:relative;}
+.testi-card::before{content:'"';position:absolute;top:-6px;left:14px;font-family:var(--font-display);font-size:3rem;color:var(--mustard);line-height:1;}
+.testi-card p{font-size:.86rem;color:var(--ink);line-height:1.65;margin:1.4rem 0 1rem;font-weight:600;}
+.testi-who{display:flex;align-items:center;gap:.7rem;}
+.testi-avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--ink);}
+.testi-avatar img{width:100%;height:100%;object-fit:cover;}
+.testi-who b{display:block;font-size:.82rem;color:var(--ink);}
+.testi-who span{font-size:.7rem;color:var(--muted);}
+@media(max-width:900px){.testi-row{grid-template-columns:1fr;}}
+
+/* LOCATION */
+.location-section{background:var(--green-deep);padding:2.6rem 4rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;border-top:3px solid var(--mustard);}
+.location-items{display:flex;gap:2.4rem;flex-wrap:wrap;}
+.loc-label{font-family:var(--font-display);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:#7d967f;margin-bottom:.35rem;}
+.loc-value{font-size:.85rem;color:#e5ece5;font-weight:700;}
+.loc-divider{width:1px;height:36px;background:var(--green-mid);align-self:center;}
+@media(max-width:900px){.location-section{padding:2rem 1.3rem;flex-direction:column;align-items:flex-start;} .loc-divider{display:none;}}
+
+/* FOOTER */
+footer{background:#132217;padding:2.4rem 4rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.footer-logo{font-family:var(--font-display);color:var(--mustard);font-size:1rem;text-transform:uppercase;}
+.footer-copy{font-size:.66rem;color:#5c7060;margin-top:.35rem;}
+.footer-links{display:flex;gap:1.6rem;flex-wrap:wrap;}
+.footer-links a{color:#7d967f;font-size:.75rem;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.03em;transition:color .2s;}
+.footer-links a:hover{color:var(--mustard);}
+@media(max-width:900px){footer{padding:2rem 1.3rem;flex-direction:column;align-items:flex-start;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">LA ESQUINA <span class="tag">DESDE 1998</span></a>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#pedido">Pedido</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+  </ul>
+  <a href="#pedido" class="nav-cta">Arma tu pedido</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-photo"><img src="https://images.unsplash.com/photo-1757627550652-30788bfce978?auto=format&fit=crop&w=1800&q=75" alt=""></div>
+  <div class="hero-content">
+    <span class="hero-badge">★ Col. Progreso &nbsp;·&nbsp; Monterrey, N.L.</span>
+    <h1 class="hero-title">Lo que necesitas,<br>a la <span class="hl">vuelta de tu casa</span></h1>
+    <p class="hero-sub">Despensa, frutas y verduras frescas, y esa marca que en el súper nunca encuentras. Abrimos temprano, cerramos tarde, y ya sabemos tu pedido de memoria.</p>
+    <div class="hero-actions">
+      <a href="#pedido" class="btn-primary">Arma tu pedido</a>
+      <a href="#productos" class="btn-ghost">Ver productos</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><b>27</b><span>años en la colonia</span></div>
+    <div class="hero-stat"><b>+500</b><span>productos</span></div>
+    <div class="hero-stat"><b>7–22</b><span>abierto todos los días</span></div>
+  </div>
+</section>
+
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span class="marquee-item">✦ Frutas y verduras del día</span>
+    <span class="marquee-item">✦ Entrega a domicilio</span>
+    <span class="marquee-item">✦ Fiado con clientes de confianza</span>
+    <span class="marquee-item">✦ Abierto los 365 días</span>
+    <span class="marquee-item">✦ Pagas con tarjeta o efectivo</span>
+    <span class="marquee-item">✦ Frutas y verduras del día</span>
+    <span class="marquee-item">✦ Entrega a domicilio</span>
+    <span class="marquee-item">✦ Fiado con clientes de confianza</span>
+    <span class="marquee-item">✦ Abierto los 365 días</span>
+    <span class="marquee-item">✦ Pagas con tarjeta o efectivo</span>
+  </div>
+</div>
+
+<section class="section" id="productos">
+  <div class="prod-header">
+    <span class="section-label">Nuestro surtido</span>
+    <h2 class="section-title">Lo que encuentras en la tienda</h2>
+    <p class="section-sub">Precios de barrio, calidad de siempre. Da clic en el ✦ para ir armando tu pedido más abajo.</p>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1761070852353-c33a65a2aaec?auto=format&fit=crop&w=400&q=70" alt="Tomate fresco"></div>
+      <h3>Tomate</h3>
+      <span class="unit">Por kilo</span>
+      <div class="prod-bottom"><span class="price-tag">$22</span><button class="add-btn" onclick="addItem('Tomate (kg)',22,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1704960961278-a0376a031054?auto=format&fit=crop&w=400&q=70" alt="Aguacate fresco"></div>
+      <h3>Aguacate</h3>
+      <span class="unit">Por kilo</span>
+      <div class="prod-bottom"><span class="price-tag dark">$45</span><button class="add-btn" onclick="addItem('Aguacate (kg)',45,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1562746713-0c512f966832?auto=format&fit=crop&w=400&q=70" alt="Cebolla fresca"></div>
+      <h3>Cebolla</h3>
+      <span class="unit">Por kilo</span>
+      <div class="prod-bottom"><span class="price-tag">$18</span><button class="add-btn" onclick="addItem('Cebolla (kg)',18,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1757283961546-a662fb945114?auto=format&fit=crop&w=400&q=70" alt="Limones frescos"></div>
+      <h3>Limón</h3>
+      <span class="unit">Por kilo</span>
+      <div class="prod-bottom"><span class="price-tag">$15</span><button class="add-btn" onclick="addItem('Limón (kg)',15,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=70" alt="Arroz blanco"></div>
+      <h3>Arroz</h3>
+      <span class="unit">Bolsa 1 kg</span>
+      <div class="prod-bottom"><span class="price-tag">$24</span><button class="add-btn" onclick="addItem('Arroz (1kg)',24,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1564894809611-1742fc40ed80?auto=format&fit=crop&w=400&q=70" alt="Frijol"></div>
+      <h3>Frijol</h3>
+      <span class="unit">Bolsa 1 kg</span>
+      <div class="prod-bottom"><span class="price-tag">$32</span><button class="add-btn" onclick="addItem('Frijol (1kg)',32,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=70" alt="Aceite de cocina"></div>
+      <h3>Aceite</h3>
+      <span class="unit">1 litro</span>
+      <div class="prod-bottom"><span class="price-tag">$38</span><button class="add-btn" onclick="addItem('Aceite (1L)',38,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1673791031202-ebc0eea03bf2?auto=format&fit=crop&w=400&q=70" alt="Azúcar"></div>
+      <h3>Azúcar</h3>
+      <span class="unit">Bolsa 1 kg</span>
+      <div class="prod-bottom"><span class="price-tag">$22</span><button class="add-btn" onclick="addItem('Azúcar (1kg)',22,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1611211301828-be4b317d0707?auto=format&fit=crop&w=400&q=70" alt="Leche"></div>
+      <h3>Leche</h3>
+      <span class="unit">1 litro</span>
+      <div class="prod-bottom"><span class="price-tag">$26</span><button class="add-btn" onclick="addItem('Leche (1L)',26,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1617440168937-c6497eaa8db5?auto=format&fit=crop&w=400&q=70" alt="Huevo"></div>
+      <h3>Huevo</h3>
+      <span class="unit">Docena</span>
+      <div class="prod-bottom"><span class="price-tag dark">$34</span><button class="add-btn" onclick="addItem('Huevo (docena)',34,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1674176508097-463b009c6004?auto=format&fit=crop&w=400&q=70" alt="Refresco"></div>
+      <h3>Refresco</h3>
+      <span class="unit">2 litros</span>
+      <div class="prod-bottom"><span class="price-tag">$32</span><button class="add-btn" onclick="addItem('Refresco (2L)',32,this)">+</button></div>
+    </div>
+    <div class="prod-card">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1550951195-0e691beaaa92?auto=format&fit=crop&w=400&q=70" alt="Cerveza"></div>
+      <h3>Cerveza</h3>
+      <span class="unit">Six pack</span>
+      <div class="prod-bottom"><span class="price-tag">$85</span><button class="add-btn" onclick="addItem('Cerveza (6-pack)',85,this)">+</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="pedido">
+  <div class="pedido-bg"><img src="https://images.unsplash.com/photo-1745436831788-d8b8dcf662f9?auto=format&fit=crop&w=1600&q=60" alt=""></div>
+  <div class="section">
+    <div class="pedido-header">
+      <span class="section-label">Pedido en línea</span>
+      <h2 class="section-title">Arma tu pedido</h2>
+      <p class="section-sub">Agrega lo que necesitas, revisa tu total y mándanoslo directo por WhatsApp — sin bajar a la tienda a preguntar si hay.</p>
+    </div>
+    <div class="order-ui">
+      <div class="order-catalog">
+        <div class="order-cat-label">Frutas y verduras</div>
+        <div class="order-item"><span class="order-item-name">Tomate (kg)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$22</span><button class="order-item-add" onclick="addItem('Tomate (kg)',22)">+</button></span></div>
+        <div class="order-item"><span class="order-item-name">Aguacate (kg)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$45</span><button class="order-item-add" onclick="addItem('Aguacate (kg)',45)">+</button></span></div>
+        <div class="order-item"><span class="order-item-name">Cebolla (kg)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$18</span><button class="order-item-add" onclick="addItem('Cebolla (kg)',18)">+</button></span></div>
+        <div class="order-item"><span class="order-item-name">Limón (kg)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$15</span><button class="order-item-add" onclick="addItem('Limón (kg)',15)">+</button></span></div>
+        <div class="order-cat-label">Despensa</div>
+        <div class="order-item"><span class="order-item-name">Arroz (1kg)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$24</span><button class="order-item-add" onclick="addItem('Arroz (1kg)',24)">+</button></span></div>
+        <div class="order-item"><span class="order-item-name">Frijol (1kg)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$32</span><button class="order-item-add" onclick="addItem('Frijol (1kg)',32)">+</button></span></div>
+        <div class="order-item"><span class="order-item-name">Aceite (1L)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$38</span><button class="order-item-add" onclick="addItem('Aceite (1L)',38)">+</button></span></div>
+        <div class="order-item"><span class="order-item-name">Azúcar (1kg)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$22</span><button class="order-item-add" onclick="addItem('Azúcar (1kg)',22)">+</button></span></div>
+        <div class="order-cat-label">Lácteos y bebidas</div>
+        <div class="order-item"><span class="order-item-name">Leche (1L)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$26</span><button class="order-item-add" onclick="addItem('Leche (1L)',26)">+</button></span></div>
+        <div class="order-item"><span class="order-item-name">Huevo (docena)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$34</span><button class="order-item-add" onclick="addItem('Huevo (docena)',34)">+</button></span></div>
+        <div class="order-item"><span class="order-item-name">Refresco (2L)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$32</span><button class="order-item-add" onclick="addItem('Refresco (2L)',32)">+</button></span></div>
+        <div class="order-item" style="border-bottom:none;"><span class="order-item-name">Cerveza (6-pack)</span><span style="display:flex;align-items:center;"><span class="order-item-price">$85</span><button class="order-item-add" onclick="addItem('Cerveza (6-pack)',85)">+</button></span></div>
+      </div>
+      <div class="order-summary">
+        <h3>Tu pedido</h3>
+        <div class="order-list" id="orderList"><p class="order-list-empty">Aún no agregas nada. Toca el "+" junto a cada producto.</p></div>
+        <div class="order-total-row"><span>Total estimado</span><b id="orderTotal">$0</b></div>
+        <input type="text" id="ordName" class="order-field" placeholder="Tu nombre">
+        <input type="text" id="ordAddr" class="order-field" placeholder="Dirección de entrega">
+        <a href="#" id="sendBtn" class="btn-send" onclick="sendOrder(event)" style="pointer-events:none;opacity:.4;">Enviar pedido por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ofertas">
+  <div class="chalk-frame">
+    <div class="chalk-title">★ Ofertas de la semana ★</div>
+    <div class="chalk-grid">
+      <div class="chalk-item"><div class="name">Aguacate kg</div><div class="was">$45</div><div class="price">$35</div></div>
+      <div class="chalk-item"><div class="name">Refresco 2L</div><div class="was">$32</div><div class="price">$27</div></div>
+      <div class="chalk-item"><div class="name">Huevo docena</div><div class="was">$34</div><div class="price">$29</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="about-split" id="nosotros">
+  <div class="about-visual">
+    <img src="https://images.unsplash.com/photo-1632175771754-4c413217669f?auto=format&fit=crop&w=1200&q=75" alt="Anaquel de Abarrotes La Esquina">
+    <div class="about-visual-footer">
+      <div class="about-visual-quote">"Aquí te conocen por tu nombre, no por tu número de cliente."</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <span class="section-label">Sobre nosotros</span>
+    <h2 class="section-title">Más de 25 años surtiendo la colonia</h2>
+    <p class="about-body">
+      Empezamos en 1998 como un changarro familiar en la cochera. Hoy seguimos siendo lo mismo, nomás con más anaqueles: el lugar donde te fían con la mirada y te preguntan por tu mamá.<br><br>
+      Doña Lupe y su familia abren todos los días del año — porque las siete de la mañana de un domingo también hace falta pan y café.
+    </p>
+    <div class="about-stats">
+      <div><div class="about-stat-num">1998</div><div class="about-stat-label">Año de apertura</div></div>
+      <div><div class="about-stat-num">+500</div><div class="about-stat-label">Productos en tienda</div></div>
+      <div><div class="about-stat-num">365</div><div class="about-stat-label">Días abiertos al año</div></div>
+      <div><div class="about-stat-num">3</div><div class="about-stat-label">Generaciones atendiendo</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="opiniones">
+  <div class="prod-header">
+    <span class="section-label">La colonia opina</span>
+    <h2 class="section-title">Lo que dicen nuestros vecinos</h2>
+  </div>
+  <div class="testi-row">
+    <div class="testi-card">
+      <p>Pido por WhatsApp desde mi casa y en 15 minutos ya lo tengo. Ya ni bajo al súper grande.</p>
+      <div class="testi-who"><span class="testi-avatar"><img src="https://images.unsplash.com/photo-1552334949-51934e5f2d38?auto=format&fit=crop&w=100&q=70" alt=""></span><span><b>Rosa Elena Cantú</b><span>Col. Progreso</span></span></div>
+    </div>
+    <div class="testi-card">
+      <p>El aguacate y el tomate siempre están frescos. Se nota que los surten seguido, no como en otros lados.</p>
+      <div class="testi-who"><span class="testi-avatar"><img src="https://images.unsplash.com/photo-1569925444984-9e2e5fc3d1fb?auto=format&fit=crop&w=100&q=70" alt=""></span><span><b>Javier Salinas</b><span>Col. Progreso</span></span></div>
+    </div>
+    <div class="testi-card">
+      <p>Cuando se me olvida algo un domingo a las 9pm, sé que aquí sigue abierto. Eso no tiene precio.</p>
+      <div class="testi-who"><span class="testi-avatar"><img src="https://images.unsplash.com/photo-1565793244233-3d09028aad47?auto=format&fit=crop&w=100&q=70" alt=""></span><span><b>Alma Rodríguez</b><span>Col. Vista Hermosa</span></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="location-section" id="ubicacion">
+  <div class="location-items">
+    <div><div class="loc-label">Dirección</div><div class="loc-value">Col. Progreso, Monterrey, N.L.</div></div>
+    <div class="loc-divider"></div>
+    <div><div class="loc-label">WhatsApp</div><div class="loc-value">81 0000 0000</div></div>
+    <div class="loc-divider"></div>
+    <div><div class="loc-label">Horario</div><div class="loc-value">Todos los días · 7:00–22:00</div></div>
+  </div>
+  <a href="https://maps.google.com" class="btn-primary">Ver en Google Maps</a>
+</div>
+
+<footer>
+  <div>
+    <div class="footer-logo">La Esquina</div>
+    <div class="footer-copy">© 2026 · Sitio de muestra — nombre, historia y reseñas son ficticios.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#productos">Productos</a>
+    <a href="#pedido">Pedido</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#ubicacion">Ubicación</a>
+  </div>
+</footer>
+
+<script>
+const order = {};
+const WHATSAPP_NUMBER = '5218100000000';
+
+function addItem(name, price, btnEl){
+  order[name] = order[name] ? {qty: order[name].qty + 1, price} : {qty: 1, price};
+  renderOrder();
+  if (btnEl){
+    btnEl.classList.add('added');
+    btnEl.textContent = '✓';
+    setTimeout(()=>{ btnEl.classList.remove('added'); btnEl.textContent = '+'; }, 500);
+  }
+}
+function removeItem(name){
+  if (!order[name]) return;
+  order[name].qty -= 1;
+  if (order[name].qty <= 0) delete order[name];
+  renderOrder();
+}
+function renderOrder(){
+  const listEl = document.getElementById('orderList');
+  const names = Object.keys(order);
+  if (names.length === 0){
+    listEl.innerHTML = '<p class="order-list-empty">Aún no agregas nada. Toca el "+" junto a cada producto.</p>';
+  } else {
+    listEl.innerHTML = names.map(name => {
+      const item = order[name];
+      return `<div class="order-list-row"><span><span class="qty">${item.qty}×</span>${name}</span><span>$${item.qty*item.price} <button class="rm" onclick="removeItem('${name.replace(/'/g,"\\'")}')">✕</button></span></div>`;
+    }).join('');
+  }
+  const total = names.reduce((sum,name)=> sum + order[name].qty*order[name].price, 0);
+  document.getElementById('orderTotal').textContent = '$' + total;
+  const sendBtn = document.getElementById('sendBtn');
+  if (total > 0){ sendBtn.style.pointerEvents='auto'; sendBtn.style.opacity='1'; }
+  else { sendBtn.style.pointerEvents='none'; sendBtn.style.opacity='.4'; }
+}
+function sendOrder(e){
+  e.preventDefault();
+  const names = Object.keys(order);
+  if (names.length === 0) return;
+  const name = document.getElementById('ordName').value.trim() || 'Cliente';
+  const addr = document.getElementById('ordAddr').value.trim() || 'sin dirección especificada';
+  let msg = `Hola, soy ${name}. Quiero pedir:%0A`;
+  names.forEach(n => { msg += `- ${order[n].qty}x ${n}%0A`; });
+  const total = names.reduce((sum,n)=> sum + order[n].qty*order[n].price, 0);
+  msg += `Total estimado: $${total}%0AEntregar en: ${addr}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+}
+</script>
+</body>
+</html>
